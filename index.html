@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Kabhi Kabhi</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif}
+body{
+  background:radial-gradient(circle at top,#0b1d2b,#000);
+  height:100vh;
+  overflow:hidden;
+  color:white;
+}
+
+/* COMMON */
+section{
+  position:absolute;
+  width:100%;
+  height:100%;
+  display:none;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  padding:40px;
+}
+section.active{display:flex;animation:fade 2s}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+
+button{
+  padding:12px 30px;
+  background:transparent;
+  border:1px solid #ccc;
+  color:#fff;
+  font-size:16px;
+  cursor:pointer;
+}
+
+/* MOON */
+.moon{
+  position:absolute;
+  top:8%;
+  right:10%;
+  width:130px;
+  height:130px;
+  background:radial-gradient(circle,#fff,#ddd,#aaa);
+  border-radius:50%;
+  box-shadow:0 0 40px rgba(255,255,255,.6);
+}
+
+/* FLOATING HEARTS */
+.heart{
+  position:absolute;
+  color:rgba(255,120,140,.6);
+  animation:floatUp linear infinite;
+}
+@keyframes floatUp{
+  from{transform:translateY(110vh)}
+  to{transform:translateY(-10vh)}
+}
+
+/* PETALS */
+.petal{
+  position:absolute;
+  width:14px;
+  height:14px;
+  background:pink;
+  border-radius:50% 50% 50% 0;
+  transform:rotate(45deg);
+  opacity:.6;
+  animation:fall linear infinite;
+}
+@keyframes fall{
+  from{transform:translateY(-10vh) rotate(0)}
+  to{transform:translateY(110vh) rotate(360deg)}
+}
+
+/* RUNNING BUTTON */
+.runaway{
+  position:absolute;
+  transition:0.3s;
+}
+
+/* TEXT */
+.big{font-size:34px;font-weight:300}
+.soft{font-size:18px;color:#ccc;margin-top:20px}
+</style>
+</head>
+
+<body>
+
+<div class="moon"></div>
+
+<!-- PAGE 1 -->
+<section class="active">
+  <div>
+    <p class="big">kabhi kabhi<br>wo kaafi yaad aati hai</p>
+    <p class="soft">bina awaaz… bina shor…</p>
+    <button onclick="next()">aage</button>
+  </div>
+</section>
+
+<!-- PAGE 2 -->
+<section>
+  <div>
+    <p class="big">raat ke beech</p>
+    <p class="soft">
+      jab chaand zyada chamakta hai<br>
+      aur yaadein zyada bolti hain
+    </p>
+    <button onclick="next()">continue</button>
+  </div>
+</section>
+
+<!-- PAGE 3 -->
+<section>
+  <div>
+    <p class="big">yeh yaadein shikayat nahi karti</p>
+    <p class="soft">
+      bas aakar baith jaati hain<br>
+      dil ke kone mein
+    </p>
+    <button onclick="next()">next</button>
+  </div>
+</section>
+
+<!-- PAGE 4 (QUESTION GAME) -->
+<section>
+  <div>
+    <p class="big">ek sawaal pooch sakta hoon?</p>
+    <p class="soft">agar pakad paayi toh…</p>
+    <button class="runaway" id="runBtn">haan poochho</button>
+  </div>
+</section>
+
+<!-- PAGE 5 -->
+<section>
+  <div>
+    <p class="big">kya tum bhi kabhi</p>
+    <p class="soft">
+      bina wajah ruk jaati ho?<br>
+      kisi purani baat par…
+    </p>
+    <button onclick="next()">next</button>
+  </div>
+</section>
+
+<!-- PAGE 6 -->
+<section>
+  <div>
+    <p class="big">kya tumhe bhi lagta hai</p>
+    <p class="soft">
+      kuch log poore nahi milte<br>
+      par poore yaad reh jaate hain
+    </p>
+    <button onclick="next()">next</button>
+  </div>
+</section>
+
+<!-- PAGE 7 -->
+<section>
+  <div>
+    <p class="big">agar waqt thoda naram hota</p>
+    <p class="soft">
+      kya hum alag hote?
+    </p>
+    <button onclick="next()">last</button>
+  </div>
+</section>
+
+<!-- PAGE 8 FINAL -->
+<section>
+  <div>
+    <p class="big">
+      jawaab zaroori nahi hota<br><br>
+      ehsaas kaafi hota hai
+    </p>
+    <p class="soft">— kabhi kabhi</p>
+    <button onclick="location.reload()">shuru se</button>
+  </div>
+</section>
+
+<script>
+/* PAGE CONTROL */
+let i=0;
+const pages=document.querySelectorAll("section");
+function next(){
+  pages[i].classList.remove("active");
+  i++;
+  pages[i].classList.add("active");
+}
+
+/* RUNNING BUTTON LOGIC */
+const btn=document.getElementById("runBtn");
+btn.addEventListener("mouseover",()=>{
+  btn.style.left=Math.random()*70+"vw";
+  btn.style.top=Math.random()*70+"vh";
+});
+btn.addEventListener("click",()=>{
+  next();
+});
+
+/* HEARTS */
+for(let i=0;i<25;i++){
+  let h=document.createElement("div");
+  h.className="heart";
+  h.innerHTML="❤";
+  h.style.left=Math.random()*100+"vw";
+  h.style.fontSize=14+Math.random()*20+"px";
+  h.style.animationDuration=5+Math.random()*6+"s";
+  document.body.appendChild(h);
+}
+
+/* PETALS */
+for(let i=0;i<30;i++){
+  let p=document.createElement("div");
+  p.className="petal";
+  p.style.left=Math.random()*100+"vw";
+  p.style.animationDuration=6+Math.random()*6+"s";
+  document.body.appendChild(p);
+}
+</script>
+
+</body>
+</html>
